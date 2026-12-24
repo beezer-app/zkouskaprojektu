@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reakční trénink</title>
+<style>
+body {
+  margin: 0;
+  background: #101d35;
+  color: white;
+  font-family: Arial, sans-serif;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+button {
+  padding: 18px 35px;
+  font-size: 22px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+h1 { font-size: 48px; }
+</style>
+</head>
+<body>
+<div>
+  <h1 id="nadpis">REAKČNÍ TRÉNINK</h1>
+  <button id="tlacitko" onclick="prepni()">Spustit</button>
+</div>
+<script>
+const barvy = ["#dc2626", "#2563eb", "#16a34a", "#eab308"];
+let casovac = null;
+let posledni = -1;
+
+function zmenBarvu() {
+  let i;
+  do {
+    i = Math.floor(Math.random() * barvy.length);
+  } while (i === posledni);
+  posledni = i;
+  document.body.style.background = barvy[i];
+}
+
+function prepni() {
+  const b = document.getElementById("tlacitko");
+  const h = document.getElementById("nadpis");
+
+  if (casovac === null) {
+    h.hidden = true;
+    zmenBarvu();
+    casovac = setInterval(zmenBarvu, 2000);
+    b.textContent = "Zastavit";
+  } else {
+    clearInterval(casovac);
+    casovac = null;
+    document.body.style.background = "#101d35";
+    h.hidden = false;
+    b.textContent = "Spustit";
+  }
+}
+</script>
+</body>
+</html>
